@@ -1,0 +1,40 @@
+// # === MIXIN ===
+// ? Mixin funktioniert genauso, wie eine function in TS/JS
+// ? dadurch kann ich super die DRY "DONT REPEAT YOURSELF" Prinzipien anwenden
+
+// ? Wie schreibt man eine MIXIN ?
+// * Mixin sollte am Anfang mit '@' beginnen und dann kommt das Keyword "mixin", und dann der Name der Function, Runde Klammer, darin die Parameter mit '$' und dann geschweifte Klammern
+@mixin btnStyle($br, $pad, $bgc, $fz) {
+  border-radius: $br;
+  padding: $pad;
+  background-color: $bgc;
+  font-size: $fz;
+}
+
+@mixin headlineStyle($fz, $ff, $textPos, $fc: green) {
+  // Mit einem : hinter dem Parameter (z.B. $fc: "irgendwas"), kann ich einen default Wert für die CSS Eigenschaft vergeben, und muss diese nicht mehr beim Verwenden dex Mixin angeben
+  font-size: $fz;
+  font-family: $ff;
+  text-align: $textPos;
+  color: $fc;
+}
+
+@mixin displayFlex($dpf: flex, $jc: center, $ai: center) {
+  display: $dpf;
+  justify-content: $jc;
+  align-items: $ai;
+}
+
+// ? für Media-Querie sollte das KeyWord Media verwendet werden und beginnt mit "@"
+// ? die Werte werden nur beim verwenden geschrieben und das KeyWord @content beinhaltet in sich die Eigenschaften
+@mixin tablet {
+  @media (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin smartphone {
+  @media (max-width: 480px) {
+    @content;
+  }
+}

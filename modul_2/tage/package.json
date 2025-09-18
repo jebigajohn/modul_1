@@ -13,6 +13,8 @@
     "vite": "^7.0.4"
   },
   "dependencies": {
-    "email-validator": "^2.0.4"
+    "@tailwindcss/vite": "^4.1.12",
+    "email-validator": "^2.0.4",
+    "tailwindcss": "^4.1.12"
   }
 }
